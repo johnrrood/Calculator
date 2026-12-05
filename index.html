@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Ballistics Calculator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+    .card-header h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+    .card-header .toggle { font-size: 1.2rem; color: #64748b; }
+    .card-body { margin-top: 12px; }
+    .card.collapsed .card-body { display: none; }
+    h1 { margin: 0 0 4px; font-size: 1.75rem; font-weight: 700; }
+    .subtitle { color: #475569; font-size: 1rem; margin: 0 0 20px; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 1rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 1.05rem; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 200px; }
+    .slider-group { margin: 16px 0; }
+    .slider-group label { font-size: 1.05rem; }
+    input[type=range] { width: 100%; height: 32px; accent-color: #1e40af; }
+    canvas { max-height: 440px; }
+    #stability { margin-top: 16px; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Shop Ballistics Calculator</h1>
+    <p class="subtitle">Pick a load, set your zero, and see where the bullet is relative to your line of sight.</p>
+
+    <div class="card" id="loadCard">
+      <div class="card-header" onclick="toggleCard('loadCard')">
+        <h2>Rifle & Load</h2>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+      <div class="row">
+        <div class="col">
+          <label>Ammunition Load</label>
+          <select id="ammoSelect"></select>
+        </div>
+        <div class="col">
+          <label>Barrel Length (inches)</label>
+          <input type="number" id="barrelLength" value="16" step="0.5">
+        </div>
+        <div class="col">
+          <label>Twist Rate (1:X)</label>
+          <input type="number" id="twist" value="8" step="0.5">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <label>Bullet Weight (gr)</label>
+          <input type="number" id="weight" value="67" step="1">
+        </div>
+        <div class="col">
+          <label>Sight Height (inches)</label>
+          <input type="number" id="sightHeight" value="1.5" step="0.1">
+        </div>
+        <div class="col" style="display:none;" id="bcContainer">
+          <label>BC (G1) <small>(from library)</small></label>
+          <input type="number" id="bc" value="0.32" step="0.01" readonly>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="card" id="adjustCard">
+      <div class="card-header" onclick="toggleCard('adjustCard')">
+        <h2>Adjustments</h2>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+      <div class="slider-group">
+        <label>Muzzle Velocity: <span id="mvLabel">2800</span> fps</label>
+        <input type="range" id="mvSlider" min="2200" max="3400" value="2800" step="10">
+      </div>
+      <div class="slider-group">
+        <label>Zero Distance: <span id="zeroLabel">25</span> yards</label>
+        <input type="range" id="zeroSlider" min="25" max="300" value="25" step="25">
+      </div>
+      <div class="slider-group">
+        <label>Grace Zone: ±<span id="zoneLabel">1.5</span> inches</label>
+        <input type="range" id="zoneSlider" min="0.5" max="6" value="1.5" step="0.5">
+      </div>
+      <div class="slider-group">
+        <label>Chart Range: <span id="rangeLabel">400</span> yards</label>
+        <input type="range" id="rangeSlider" min="200" max="800" value="400" step="50">
+      </div>
+      </div>
+    </div>
+
+    <div class="card" id="chartCard">
+      <div class="card-header">
+        <h2>Trajectory</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="solutionTitle" placeholder="Solution name (optional)" style="width:180px; padding:6px 10px; font-size:0.9rem;">
+          <button onclick="printDope()" style="padding:8px 16px; font-size:0.95rem; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer;">Print DOPE Chart</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <canvas id="trajectoryChart"></canvas>
+        <div id="stability"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ammoLibrary = [
+  { name: "SUPERFORMANCE VARMINT AMMO 223 REMINGTON 35GR NTX LEAD-FREE", weight: 35, bc: 0.243, mv16: 3050 },
+  { name: "Fiocchi 223HVB50 Field Dynamics  223Rem 40gr Hornady V Max 50 Per Box/", weight: 40, bc: 0.243, mv16: 3050 },
+  { name: "Remington Ammunition 23748 UMC  223Rem 45gr Jacketed Hollow Point 20 P", weight: 45, bc: 0.243, mv16: 3050 },
+  { name: "Remington Ammunition 29184 Premier Accutip-V 223Rem 50gr AccuTip V Boa", weight: 50, bc: 0.243, mv16: 3050 },
+  { name: "Remington Ammunition 27682 Premier Match 223Rem 52gr Boat Tail Hollow ", weight: 52, bc: 0.243, mv16: 3050 },
+  { name: "FDR 223 53GR V&P V-MAX 20RD", weight: 53, bc: 0.243, mv16: 3050 },
+  { name: "Barnes Bullets 32237 VOR-TX Rifle 308Win 110gr TTSX Boat Tail 20 Per B", weight: 110, bc: 0.415, mv16: 2750 },
+  { name: "FIO 762X51       7.62X3    123GR   FMJ   20/20", weight: 123, bc: 0.415, mv16: 2750 },
+  { name: "Nosler 40061 Ballistic Tip  308Win 125gr Spitzer Ballistic Tip 20 Per ", weight: 125, bc: 0.415, mv16: 2750 },
+  { name: "FEDERAL 308 WIN 130GR JACKETED HOLLOW POINT VARMINT/PREDATOR AMMO 40RD", weight: 130, bc: 0.415, mv16: 2750 },
+  { name: "USA WHITE BOX AMMO 308 WINCHESTER 147GR FMJ", weight: 147, bc: 0.415, mv16: 2750 },
+  { name: "Winchester Ammo X308CLF Copper Impact  308Win 150gr Copper Extreme Poi", weight: 150, bc: 0.415, mv16: 2750 },
+  { name: "Nosler 65172 Varmageddon  6mmCreedmoor 70gr Flat Base Tipped 20 Per Bo", weight: 70, bc: 0.6, mv16: 2700 },
+  { name: "Fiocchi 6CMTT Hyperformance  6mmCreedmoor 80gr Barnes Tipped TSX 20 Pe", weight: 80, bc: 0.6, mv16: 2700 },
+  { name: "Hornady 813944 Superformance  6mmCreedmoor 90gr Copper Alloy eXpanding", weight: 90, bc: 0.6, mv16: 2700 },
+  { name: "Norma Ammunition 20166482 Dedicated Hunting Evostrike 6.5Creedmoor 93g", weight: 93, bc: 0.6, mv16: 2700 },
+  { name: "Winchester Ammo X65PXP Varmint X  6.5Creedmoor 95gr 20 Per Box/10 Case", weight: 95, bc: 0.6, mv16: 2700 },
+  { name: "REM 6MMCR 100GR CORE PSP 20RD", weight: 100, bc: 0.6, mv16: 2700 },
+  { name: "LIB 300BLK 96GR OVERWTCH HP 20", weight: 96, bc: 0.3, mv16: 2200 },
+  { name: "NOS 300BLK 110GR VARM FBT 20RD", weight: 110, bc: 0.3, mv16: 2200 },
+  { name: "Lehigh Defense LA300BLK115CC Controlled Chaos 300Blackout 115gr 20 Per", weight: 115, bc: 0.3, mv16: 2200 },
+  { name: "SIG 300 AAC 120GR OTM 20RD 10BX/CS*", weight: 120, bc: 0.3, mv16: 2200 },
+  { name: "FIRST DEFENSE AMMO 300 AAC BLACKOUT 123GR FMJ", weight: 123, bc: 0.3, mv16: 2200 },
+  { name: "300 AAC BLACKOUT 124GR FMJ AMMUNITION", weight: 124, bc: 0.3, mv16: 2200 },
+  { name: "REM 30-06 125GR CORE PSP 20RD", weight: 125, bc: 0.45, mv16: 2700 },
+  { name: "Barnes Bullets 32238 VOR-TX Rifle 30-06Springfield 130gr TTSX Boat Tai", weight: 130, bc: 0.45, mv16: 2700 },
+  { name: "Norma Ammunition 20177342 Dedicated Hunting Evostrike 30-06Springfield", weight: 139, bc: 0.45, mv16: 2700 },
+  { name: "30-06 SPRINGFIELD 147GR FMJ AMMO", weight: 147, bc: 0.45, mv16: 2700 },
+  { name: "Winchester Ammo X3006CLF Copper Impact  30-06Springfield 150gr Copper ", weight: 150, bc: 0.45, mv16: 2700 },
+  { name: "NOS 30-06 165GR TG ACUBND 20RD", weight: 165, bc: 0.45, mv16: 2700 },
+  { name: "Barnes Bullets 32233 VOR-TX Rifle 270Win 110gr TTSX Boat Tail 20 Per B", weight: 110, bc: 0.46, mv16: 2900 },
+  { name: "NOS 270 130GR TG ACUBND 20RD", weight: 130, bc: 0.46, mv16: 2900 },
+  { name: "WTHBY M270134HCB   270 WBY 134GR HAMMER      20/10", weight: 134, bc: 0.46, mv16: 2900 },
+  { name: "Federal P270BCH1 Premium  270Win 140gr Berger Hybrid Hunter 20 Per Box", weight: 140, bc: 0.46, mv16: 2900 },
+  { name: "Federal P270ELDX1 Premium ELD-X 270Win 145gr 20 Per Box/10 Case", weight: 145, bc: 0.46, mv16: 2900 },
+  { name: "Winchester Ammo S270LR Expedition Big Game Long Range 270Win 150gr Nos", weight: 150, bc: 0.46, mv16: 2900 },
+  { name: "Nosler 24055 Ballistic Tip  6mm 55gr Spitzer 100/Box", weight: 55, bc: 0.4, mv16: 3000 },
+  { name: "SUPERFORMANCE VARMINT AMMO 243 WINCHESTER 58GR V-MAX", weight: 58, bc: 0.4, mv16: 3000 },
+  { name: "Winchester Ammo X243PXP Varmint X  243Win 65gr Extreme Point 20 Per Bo", weight: 65, bc: 0.4, mv16: 3000 },
+  { name: "NOSLER VARMAGEDDON 243 WIN 70GR FBT 20RD 10BX/CS", weight: 70, bc: 0.4, mv16: 3000 },
+  { name: "HRN 243 75GR SPFV V-MAX 20RD", weight: 75, bc: 0.4, mv16: 3000 },
+  { name: "Norma Ammunition 20160052 Dedicated Hunting Tipstrike 243Win 76gr Poly", weight: 76, bc: 0.4, mv16: 3000 },
+  { name: "AGU 22LR 20GR SUPRCOLIBRI 50RD", weight: 20, bc: 0.13, mv16: 1200 },
+  { name: "CB LONG AMMO 22 CB LONG 29GR LEAD ROUND NOSE", weight: 29, bc: 0.13, mv16: 1200 },
+  { name: "CCI Clean-22 Hyper Velocity .22 LR 31gr Poly-Coated RN Ammo 50 Rounds", weight: 31, bc: 0.13, mv16: 1200 },
+  { name: "CCI Stangers .22 LR 32 Grain CPHP Ammunition 100 Rounds", weight: 32, bc: 0.13, mv16: 1200 },
+  { name: "Remington Ammunition 21280 Yellow Jacket Rimfire 22LR 33gr Truncated C", weight: 33, bc: 0.13, mv16: 1200 },
+  { name: "MINI-MAG HP AMMO 22 LONG RIFLE 36GR CPHP", weight: 36, bc: 0.13, mv16: 1200 },
+  { name: "TNT GREEN AMMO 17 HMR 16GR LEAD-FREE HOLLOW POINT", weight: 16, bc: 0.125, mv16: 2550 },
+  { name: "REM 17HMR 17GR ACU-V BT 50RD", weight: 17, bc: 0.125, mv16: 2550 },
+  { name: "FMJ AMMO 17 HMR 20GR FULL METAL JACKET", weight: 20, bc: 0.125, mv16: 2550 },
+  { name: "Piney Mountain Ammunition PMSN762R Red Tracer  7.62mm 110gr Full Metal", weight: 110, bc: 0.3, mv16: 2350 },
+  { name: "Fort Scott Munitions 762X39117SCV Tumble Upon Impact (TUI) Rifle 7.62x", weight: 117, bc: 0.3, mv16: 2350 },
+  { name: "Red Army Standard 7.62x39 122 GR FMJ 20rd Box", weight: 122, bc: 0.3, mv16: 2350 },
+  { name: "FDR 7.62X39 123GR PWRSK SP 20R", weight: 123, bc: 0.3, mv16: 2350 },
+  { name: "AMERICAN EAGLE AMMO 7.62X39MM 124GR FMJ", weight: 124, bc: 0.3, mv16: 2350 },
+  { name: "REMINGTON 7.62X39 125GR CORE-LOKT PSP 20RD 10BX/CS", weight: 125, bc: 0.3, mv16: 2350 },
+  { name: "Federal P65PRCTC1 Premium  6.5PRC 120gr Trophy Copper 20 Per Box/10 Ca", weight: 120, bc: 0.6, mv16: 2900 },
+  { name: "Weatherby M65PRC124HCB Select Plus  6.5PRC 124gr Hammer Custom 20 Per ", weight: 124, bc: 0.6, mv16: 2900 },
+  { name: "Winchester Ammo X65PCLF Copper Impact  6.5PRC 125gr Copper Extreme Poi", weight: 125, bc: 0.6, mv16: 2900 },
+  { name: "BAR 6.5PRC 127GR VORTX LRX 20R", weight: 127, bc: 0.6, mv16: 2900 },
+  { name: "Remington Ammunition R22335 Premier Cut 6.5PRC 130gr 20 Per Box/10 Cas", weight: 130, bc: 0.6, mv16: 2900 },
+  { name: "Winchester Ammo S65PM Match  6.5PRC 140gr Sierra MatchKing BTHP 20 Per", weight: 140, bc: 0.6, mv16: 2900 },
+  { name: "Winchester Ammo X300CLF Copper Impact  300WinMag 150gr Copper Extreme ", weight: 150, bc: 0.5, mv16: 2900 },
+  { name: "FDR 300 165GR BAR TSX 20RD", weight: 165, bc: 0.5, mv16: 2900 },
+  { name: "300 WINCHESTER MAGNUM 168GR HYBRID BOAT TAIL 20/BOX", weight: 168, bc: 0.5, mv16: 2900 },
+  { name: "SAKO (TIKKA) JASPHB300WM170B PowerHead Blade 300WinMag 170gr 20 Per Bo", weight: 170, bc: 0.5, mv16: 2900 },
+  { name: "SAKO (TIKKA)    300WinMag 175gr Open Tip Match 20 Per Box/10 Case", weight: 175, bc: 0.5, mv16: 2900 },
+  { name: "MATCH AMMO 300 WINCHESTER MAGNUM 178GR ELD MATCH", weight: 178, bc: 0.5, mv16: 2900 },
+  { name: "LEVEREVOLUTION AMMO 45-70 GOVERNMENT 250GR FTX", weight: 250, bc: 0.28, mv16: 1800 },
+  { name: "Winchester Ammo SBST4570 Ballistic Silvertip  45-70Gov 300gr Rapid Con", weight: 300, bc: 0.28, mv16: 1800 },
+  { name: "LEVEREVOLUTION AMMO 45-70 GOVERNMENT 325GR FTX", weight: 325, bc: 0.28, mv16: 1800 },
+  { name: "Grizzly Ammo GC45/70+P3   45-70Gov+P 350gr Bonded Flat Point 20 Per Bo", weight: 350, bc: 0.28, mv16: 1800 },
+  { name: "BAR 45-70 400GR PNR JLC 20RD", weight: 400, bc: 0.28, mv16: 1800 },
+  { name: "Fiocchi 4570A Cowboy Action  45-70Gov 405gr Lead Round Nose Flat Point", weight: 405, bc: 0.28, mv16: 1800 },
+  { name: "Remington Ammunition 27644 Managed-Recoil  30-30Win 125gr Soft Point C", weight: 125, bc: 0.25, mv16: 2200 },
+  { name: "Fort Scott Munitions 3030130SCV Tumble Upon Impact (TUI) Rifle 30-30Wi", weight: 130, bc: 0.25, mv16: 2200 },
+  { name: "LEVEREVOLUTION 30-30 WINCHESTER MONOFLEX AMMO", weight: 140, bc: 0.25, mv16: 2200 },
+  { name: "Winchester Ammo SBST3030 Ballistic Silvertip  30-30Win 150gr Rapid Con", weight: 150, bc: 0.25, mv16: 2200 },
+  { name: "LEVEREVOLUTION AMMO 30-30 WINCHESTER 160GR FTX", weight: 160, bc: 0.25, mv16: 2200 },
+  { name: "HSM 30-30 165GR CWBY RNFPH 20R", weight: 165, bc: 0.25, mv16: 2200 },
+  { name: "Fiocchi 223HVA50 Field Dynamics  223Rem 50gr Hornady V Max 50 Per Box/", weight: 50, bc: 0.243, mv16: 3050 },
+  { name: "PMC X-TAC 5.56 NATO 55 Grain FMJ-BT Ammo 20 Rounds", weight: 55, bc: 0.243, mv16: 3050 },
+  { name: "Winchester USA M855 5.56 NATO 62gr Green Tip FMJ Ammo, 1,000 Rounds", weight: 62, bc: 0.304, mv16: 2970 },
+  { name: "Winchester Ammo S556PDB Defender  5.56x45mmNATO 64gr Bonded Solid Base", weight: 64, bc: 0.355, mv16: 2750 },
+  { name: "FRONTIER AMMO 5.56MM NATO 68GR BTHP MATCH", weight: 68, bc: 0.355, mv16: 2750 },
+  { name: "DoubleTap Ammunition 223R69HP Longrange  223 Rem 69 gr Hollow Point Bo", weight: 69, bc: 0.355, mv16: 2750 },
+];
+
+    const ammoSelect = document.getElementById('ammoSelect');
+    ammoSelect.innerHTML = '<option value="">— Select a load —</option>';
+
+    // Group by caliber for cleaner browsing
+    const groups = {};
+    ammoLibrary.forEach((a, i) => {
+      // Derive a short caliber label from the name
+      const n = a.name.toLowerCase();
+      let cal = 'Other';
+      if (n.includes('223') || n.includes('5.56')) cal = '.223 / 5.56';
+      else if (n.includes('308') || n.includes('7.62x51')) cal = '.308 Winchester';
+      else if (n.includes('6.5') && n.includes('creed')) cal = '6.5 Creedmoor';
+      else if (n.includes('300') && (n.includes('black') || n.includes('aac') || n.includes('blk'))) cal = '.300 BLK';
+      else if (n.includes('30-06') || n.includes('3006')) cal = '.30-06';
+      else if (n.includes('270')) cal = '.270 Winchester';
+      else if (n.includes('243')) cal = '.243 Winchester';
+      else if (n.includes('22 lr') || n.includes('.22')) cal = '.22 LR';
+      else if (n.includes('17 hmr') || n.includes('.17')) cal = '.17 HMR';
+      else if (n.includes('7.62x39') || n.includes('762x39')) cal = '7.62x39';
+      else if (n.includes('6.5') && n.includes('prc')) cal = '6.5 PRC';
+      else if (n.includes('300 win')) cal = '.300 Win Mag';
+      else if (n.includes('45-70') || n.includes('4570')) cal = '.45-70';
+      else if (n.includes('30-30')) cal = '.30-30';
+
+      if (!groups[cal]) groups[cal] = [];
+      groups[cal].push({ ...a, index: i });
+    });
+
+    Object.keys(groups).sort().forEach(cal => {
+      const og = document.createElement('optgroup');
+      og.label = cal;
+      groups[cal].forEach(a => {
+        const opt = document.createElement('option');
+        opt.value = a.index;
+        opt.textContent = a.name;
+        og.appendChild(opt);
+      });
+      ammoSelect.appendChild(og);
+    });
+
+    const ctx = document.getElementById('trajectoryChart').getContext('2d');
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [
+          {
+            label: 'Trajectory',
+            data: [],
+            borderColor: '#2563eb',
+            backgroundColor: 'transparent',
+            tension: 0.3,
+            pointRadius: 3,
+            order: 1
+          },
+          {
+            label: 'Zone Upper',
+            data: [],
+            borderColor: 'transparent',
+            backgroundColor: 'rgba(34, 197, 94, 0.25)',
+            fill: '+1',
+            pointRadius: 0,
+            tension: 0,
+            order: 2
+          },
+          {
+            label: 'Zone Lower',
+            data: [],
+            borderColor: 'transparent',
+            backgroundColor: 'transparent',
+            pointRadius: 0,
+            tension: 0,
+            order: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: { title: { display: true, text: 'Distance (yards)' } },
+          y: { title: { display: true, text: 'Height (inches)' }, suggestedMin: -15, suggestedMax: 8 }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            titleFont: { size: 14 },
+            bodyFont: { size: 15 },
+            padding: 12,
+            callbacks: {
+              label: function(context) {
+                if (context.datasetIndex !== 0) return null;
+                const inches = context.parsed.y;
+                const yards = context.parsed.x;
+                if (!yards) return inches + '″';
+                const moa = (inches / (yards * 0.01047)).toFixed(1);
+                const mil = (inches / (yards * 0.036)).toFixed(2);
+
+                // Estimate velocity and energy at this range
+                const weight = +document.getElementById('weight').value;
+                const mv = +document.getElementById('mvSlider').value;
+                const bc = +document.getElementById('bc').value;
+                const barrel = +document.getElementById('barrelLength').value || 16;
+                const barrelAdjust = (barrel - 16) * 30;
+                const effectiveMv = Math.max(mv + barrelAdjust, 1800);
+                const retention = 0.82 + Math.min(bc, 0.6) * 0.25;
+                // Simple velocity decay
+                const velAtRange = effectiveMv * Math.pow(retention, yards / 100);
+                const energy = Math.round((weight * velAtRange * velAtRange) / 450240);
+
+                return [
+                  `${inches}″  ·  ${moa} MOA  ·  ${mil} MIL`,
+                  `~${Math.round(velAtRange)} fps  ·  ~${energy} ft-lbs`
+                ];
+              }
+            }
+          }
+        }
+      }
+    });
+
+    function simpleTrajectory(mv, bc, weight, zeroYards, sightHeight, barrelLength, maxRange) {
+      const ranges = [];
+      const rawHeights = [];
+      const g = 32.174; // ft/s²
+      const step = 25;
+
+      // Adjust muzzle velocity for barrel length (reference is 16")
+      // Rough rule: ~25–35 fps per inch for 5.56-class loads
+      const barrelAdjust = (barrelLength - 16) * 30;
+      const effectiveMv = Math.max(mv + barrelAdjust, 1800);
+
+      // Velocity retention roughly scaled by BC
+      const retention = 0.82 + Math.min(bc, 0.6) * 0.25;
+
+      for (let r = 0; r <= maxRange; r += step) {
+        const distFt = r * 3;
+        const avgV = effectiveMv * retention;
+        const t = distFt / Math.max(avgV, 100);
+
+        // Pure gravitational drop from the bore line (inches)
+        const dropIn = 0.5 * g * t * t * 12;
+        rawHeights.push(-dropIn);
+        ranges.push(r);
+      }
+
+      // Find the angle (inches per yard) needed so the bullet is at zero
+      // relative to the line of sight at the chosen zero distance.
+      const zeroIndex = ranges.indexOf(zeroYards);
+      const rawAtZero = zeroIndex >= 0 ? rawHeights[zeroIndex] : rawHeights[1];
+      const slope = (sightHeight - rawAtZero) / Math.max(zeroYards, 1);
+
+      const heights = rawHeights.map((raw, i) => {
+        const r = ranges[i];
+        const h = raw + slope * r - sightHeight;
+        return +h.toFixed(1);
+      });
+
+      return { ranges, heights, effectiveMv, retention };
+    }
+
+    function checkStability(weight, twist, caliber = 0.224) {
+      // Simplified stability guidance for .223/5.56
+      // Based on common twist vs weight ranges
+      if (twist <= 0) return { status: 'unknown', text: 'Enter twist rate' };
+
+      let status = 'stable';
+      let text = 'Stable';
+
+      if (twist >= 12) {
+        if (weight > 55) {
+          status = 'unstable';
+          text = 'Likely unstable — 1:12 twist struggles with bullets over ~55 gr';
+        } else {
+          text = 'Stable for light bullets (≤55 gr)';
+        }
+      } else if (twist >= 9) {
+        if (weight > 69) {
+          status = 'marginal';
+          text = 'Marginal — 1:9 twist may not fully stabilize bullets over ~69 gr';
+        } else if (weight < 50) {
+          status = 'marginal';
+          text = 'May be over-stabilized for very light bullets';
+        } else {
+          text = 'Generally stable (50–69 gr)';
+        }
+      } else if (twist >= 8) {
+        if (weight > 77) {
+          status = 'marginal';
+          text = 'Marginal for bullets over ~77 gr';
+        } else {
+          text = 'Stable for most weights (55–77 gr)';
+        }
+      } else {
+        // 1:7 or faster
+        if (weight < 50) {
+          status = 'marginal';
+          text = 'Very fast twist — may over-stabilize light bullets';
+        } else {
+          text = 'Stable for heavy bullets';
+        }
+      }
+
+      return { status, text };
+    }
+
+    function update() {
+      const mv = +document.getElementById('mvSlider').value;
+      const zero = +document.getElementById('zeroSlider').value;
+      const weight = +document.getElementById('weight').value;
+      const bc = +document.getElementById('bc').value;
+      const sight = +document.getElementById('sightHeight').value;
+      const zone = +document.getElementById('zoneSlider').value;
+      const barrel = +document.getElementById('barrelLength').value || 16;
+      const maxRange = +document.getElementById('rangeSlider').value;
+
+      document.getElementById('mvLabel').textContent = mv;
+      document.getElementById('zeroLabel').textContent = zero;
+      document.getElementById('zoneLabel').textContent = zone;
+      document.getElementById('rangeLabel').textContent = maxRange;
+
+      const { ranges, heights, effectiveMv } = simpleTrajectory(mv, bc, weight, zero, sight, barrel, maxRange);
+
+      chart.data.labels = ranges;
+      chart.data.datasets[0].data = heights;
+      chart.data.datasets[1].data = ranges.map(() => zone);
+      chart.data.datasets[2].data = ranges.map(() => -zone);
+      chart.update();
+
+      // Stability indicator
+      const twist = +document.getElementById('twist').value || 8;
+      const stab = checkStability(weight, twist);
+      const stabEl = document.getElementById('stability');
+      stabEl.textContent = 'Stability: ' + stab.text;
+      if (stab.status === 'unstable') {
+        stabEl.style.background = '#fee2e2';
+        stabEl.style.color = '#991b1b';
+      } else if (stab.status === 'marginal') {
+        stabEl.style.background = '#fef3c7';
+        stabEl.style.color = '#92400e';
+      } else {
+        stabEl.style.background = '#dcfce7';
+        stabEl.style.color = '#166534';
+      }
+    }
+
+    // Live listeners — chart updates on any change
+    ammoSelect.addEventListener('change', () => {
+      const a = ammoLibrary[ammoSelect.value];
+      document.getElementById('weight').value = a.weight;
+      document.getElementById('bc').value = a.bc;
+      document.getElementById('mvSlider').value = a.mv16;
+      update();
+    });
+
+    // If user changes weight manually, estimate a reasonable BC
+    document.getElementById('weight').addEventListener('change', () => {
+      const w = +document.getElementById('weight').value;
+      // Rough estimate for 5.56-class if no library value
+      let estBc = 0.25;
+      if (w >= 75) estBc = 0.37;
+      else if (w >= 65) estBc = 0.32;
+      else if (w >= 60) estBc = 0.30;
+      else if (w >= 55) estBc = 0.24;
+      document.getElementById('bc').value = estBc;
+      update();
+    });
+
+    const liveIds = ['mvSlider', 'zeroSlider', 'zoneSlider', 'rangeSlider', 'weight', 'bc', 'sightHeight', 'barrelLength', 'twist'];
+    liveIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      }
+    });
+
+    // Initial draw
+    update();
+
+    function toggleCard(id) {
+      const card = document.getElementById(id);
+      card.classList.toggle('collapsed');
+      const toggle = card.querySelector('.toggle');
+      if (toggle) toggle.textContent = card.classList.contains('collapsed') ? '▸' : '▾';
+    }
+
+    function printDope() {
+      const { ranges, heights } = simpleTrajectory(
+        +document.getElementById('mvSlider').value,
+        +document.getElementById('bc').value,
+        +document.getElementById('weight').value,
+        +document.getElementById('zeroSlider').value,
+        +document.getElementById('sightHeight').value,
+        +document.getElementById('barrelLength').value || 16,
+        +document.getElementById('rangeSlider').value
+      );
+      const ammoEl = document.getElementById('ammoSelect');
+      const ammo = ammoEl.value === '' ? 'Custom load' : (ammoEl.selectedOptions[0]?.text || 'Custom load');
+      const zero = document.getElementById('zeroSlider').value;
+      const mv = document.getElementById('mvSlider').value;
+      const twist = document.getElementById('twist').value;
+      const barrel = document.getElementById('barrelLength').value;
+      const weight = document.getElementById('weight').value;
+      const title = document.getElementById('solutionTitle').value.trim() || 'DOPE Chart';
+
+      let caliber = '';
+      const name = ammo.toLowerCase();
+      if (name.includes('5.56') || name.includes('.223')) caliber = '5.56 / .223';
+      else if (name.includes('.308') || name.includes('308')) caliber = '.308';
+      else if (name.includes('6.5') || name.includes('creedmoor')) caliber = '6.5 Creedmoor';
+      else if (name.includes('.300') || name.includes('300 blk')) caliber = '.300 BLK';
+      else if (name.includes('.243') || name.includes('243')) caliber = '.243';
+      else if (name.includes('.270') || name.includes('270')) caliber = '.270';
+      else if (name.includes('30-06')) caliber = '30-06';
+      else if (name.includes('.22') || name.includes('22 lr')) caliber = '.22 LR';
+      else if (name.includes('.17')) caliber = '.17 HMR';
+      else if (name.includes('.204')) caliber = '.204 Ruger';
+      else if (name.includes('8.6')) caliber = '8.6 BLK';
+
+      let rows = '';
+      ranges.forEach((r, i) => {
+        const inches = heights[i];
+        const moa = r ? (inches / (r * 0.01047)).toFixed(1) : '—';
+        const mil = r ? (inches / (r * 0.036)).toFixed(2) : '—';
+        rows += `<tr><td>${r}</td><td>${inches}</td><td>${moa}</td><td>${mil}</td></tr>`;
+      });
+
+      const w = window.open('', '_blank');
+      w.document.write(`
+        <html><head><title>${title}</title>
+        <style>
+          body { font-family: system-ui, sans-serif; padding: 24px; }
+          h1 { font-size: 1.5rem; margin-bottom: 8px; }
+          .meta { color: #333; margin-bottom: 16px; line-height: 1.6; }
+          table { border-collapse: collapse; width: 100%; max-width: 480px; }
+          th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: right; }
+          th { background: #f1f5f9; text-align: center; }
+          td:first-child { text-align: center; }
+        </style></head><body>
+        <h1>${title}</h1>
+        <div class="meta">
+          <strong>Load:</strong> ${ammo}<br>
+          ${caliber ? '<strong>Caliber:</strong> ' + caliber + '<br>' : ''}
+          <strong>Bullet:</strong> ${weight} gr &nbsp;·&nbsp; <strong>Barrel:</strong> ${barrel}" &nbsp;·&nbsp; <strong>Twist:</strong> 1:${twist}<br>
+          <strong>Zero:</strong> ${zero} yd &nbsp;·&nbsp; <strong>MV:</strong> ${mv} fps
+        </div>
+        <table>
+          <tr><th>Yards</th><th>Inches</th><th>MOA</th><th>MIL</th></tr>
+          ${rows}
+        </table>
+        <script>window.print();<\/script>
+        </body></html>
+      `);
+      w.document.close();
+    }
+  </script>
+</body>
+</html>
