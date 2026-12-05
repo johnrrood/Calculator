@@ -212,20 +212,27 @@
       // Derive a short caliber label from the name
       const n = a.name.toLowerCase();
       let cal = 'Other';
-      if (n.includes('223') || n.includes('5.56')) cal = '.223 / 5.56';
-      else if (n.includes('308') || n.includes('7.62x51')) cal = '.308 Winchester';
-      else if (n.includes('6.5') && n.includes('creed')) cal = '6.5 Creedmoor';
+      if (n.includes('223') || n.includes('5.56') || n.includes('556')) cal = '.223 / 5.56';
+      else if (n.includes('308') || n.includes('7.62x51') || n.includes('762x51')) cal = '.308 Winchester';
+      else if (n.includes('6.5') && (n.includes('creed') || n.includes('cm'))) cal = '6.5 Creedmoor';
       else if (n.includes('300') && (n.includes('black') || n.includes('aac') || n.includes('blk'))) cal = '.300 BLK';
-      else if (n.includes('30-06') || n.includes('3006')) cal = '.30-06';
+      else if (n.includes('30-06') || n.includes('3006') || n.includes('30 06')) cal = '.30-06';
       else if (n.includes('270')) cal = '.270 Winchester';
       else if (n.includes('243')) cal = '.243 Winchester';
-      else if (n.includes('22 lr') || n.includes('.22')) cal = '.22 LR';
-      else if (n.includes('17 hmr') || n.includes('.17')) cal = '.17 HMR';
-      else if (n.includes('7.62x39') || n.includes('762x39')) cal = '7.62x39';
+      else if (n.includes('22 lr') || n.includes('.22lr') || n.includes('22lr')) cal = '.22 LR';
+      else if (n.includes('17 hmr') || n.includes('17hmr')) cal = '.17 HMR';
+      else if (n.includes('7.62x39') || n.includes('762x39') || n.includes('7.62 x 39')) cal = '7.62x39';
       else if (n.includes('6.5') && n.includes('prc')) cal = '6.5 PRC';
-      else if (n.includes('300 win')) cal = '.300 Win Mag';
-      else if (n.includes('45-70') || n.includes('4570')) cal = '.45-70';
-      else if (n.includes('30-30')) cal = '.30-30';
+      else if (n.includes('300 win') || n.includes('300wm') || n.includes('300 win mag')) cal = '.300 Win Mag';
+      else if (n.includes('45-70') || n.includes('4570') || n.includes('45 70')) cal = '.45-70';
+      else if (n.includes('30-30') || n.includes('3030')) cal = '.30-30';
+      else if (n.includes('6.8') || n.includes('68spc') || n.includes('6.8 spc')) cal = '6.8 SPC';
+      else if (n.includes('7mm') || n.includes('7 mm')) cal = '7mm';
+      else if (n.includes('22-250') || n.includes('22250')) cal = '.22-250';
+      else if (n.includes('204')) cal = '.204 Ruger';
+      else if (n.includes('50 bmg') || n.includes('50bmg') || n.includes('.50')) cal = '.50 BMG';
+      else if (n.includes('416')) cal = '.416 Barrett';
+      else if (n.includes('8.6')) cal = '8.6 BLK';
 
       if (!groups[cal]) groups[cal] = [];
       groups[cal].push({ ...a, index: i });
@@ -458,16 +465,23 @@
       update();
     });
 
-    // If user changes weight manually, estimate a reasonable BC
-    document.getElementById('weight').addEventListener('change', () => {
+    // If user changes weight manually, estimate BC and a reasonable velocity
+    document.getElementById('weight').addEventListener('input', () => {
       const w = +document.getElementById('weight').value;
-      // Rough estimate for 5.56-class if no library value
+      // Rough BC estimate
       let estBc = 0.25;
       if (w >= 75) estBc = 0.37;
       else if (w >= 65) estBc = 0.32;
       else if (w >= 60) estBc = 0.30;
       else if (w >= 55) estBc = 0.24;
+      else if (w >= 40) estBc = 0.20;
       document.getElementById('bc').value = estBc;
+
+      // Rough velocity adjustment (lighter = faster for same caliber class)
+      const baseMv = 2800;
+      const velAdjust = Math.round((67 - w) * 8);
+      const newMv = Math.max(1800, Math.min(3400, baseMv + velAdjust));
+      document.getElementById('mvSlider').value = newMv;
       update();
     });
 
