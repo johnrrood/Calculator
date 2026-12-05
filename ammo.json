@@ -1,0 +1,920 @@
+[
+  {
+    "name": "REM 17HMR 17GR ACU-V BT 50RD",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "TNT EXPLOSIVE AMMO 17 HMR 17GR JACKETED HOLLOW POINT",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "CCI 959CC VNT Rimfire 17HMR 17gr Varmint Tipped 50 Per Box/40 Case",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "FDR 17HMR 17GR BYOB JHP 250RD",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "VARMINT EXPRESS AMMO 17 HMR 17GR V-MAX",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "V-SHOK AMMO 17 HMR 17GR V-MAX",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "17 HMR 17GR VARMINT TIP AMMUNITION",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "FMJ AMMO 17 HMR 20GR FULL METAL JACKET",
+    "weight": 20,
+    "bc": 0.185,
+    "mv16": 2375
+  },
+  {
+    "name": "VARMINT EXPRESS AMMO 17 HMR 20GR HOLLOW POINT",
+    "weight": 20,
+    "bc": 0.185,
+    "mv16": 2375
+  },
+  {
+    "name": "GAMEPOINT AMMO 17 HMR 20GR JACKETED SOFT POINT",
+    "weight": 20,
+    "bc": 0.185,
+    "mv16": 2375
+  },
+  {
+    "name": "VARMINT AMMO 17 HMR 17GR V-MAX",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "V-MAX AMMO 17 MACH 2 17GR V-MAX",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "FDR 204RUG 32GR V&P V-MAX 20RD",
+    "weight": 32,
+    "bc": 0.21,
+    "mv16": 4225
+  },
+  {
+    "name": "VARMINT EXPRESS AMMO 204 RUGER 32GR V-MAX",
+    "weight": 32,
+    "bc": 0.21,
+    "mv16": 4225
+  },
+  {
+    "name": "Remington Ammunition 29220 Premier Accutip-V 204Ruger 40gr AccuTip V B",
+    "weight": 40,
+    "bc": 0.275,
+    "mv16": 3900
+  },
+  {
+    "name": "VARMINT EXPRESS AMMO 204 RUGER 40GR V-MAX",
+    "weight": 40,
+    "bc": 0.275,
+    "mv16": 3900
+  },
+  {
+    "name": "MINI-MAG HP AMMO 22 LONG RIFLE 36GR CPHP",
+    "weight": 36,
+    "bc": 0.128,
+    "mv16": 1260
+  },
+  {
+    "name": "GOLDEN BULLET AMMO 22 LONG RIFLE 36GR CPHP",
+    "weight": 36,
+    "bc": 0.128,
+    "mv16": 1260
+  },
+  {
+    "name": "MINI-MAG AMMO 22 LONG RIFLE 40GR CPRN",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "GOLDEN BULLET AMMO 22 LONG RIFLE 40GR CPRN",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "VELOCITOR HYPERVELOCITY AMMO 22 LONG RIFLE 40GR HOLLOW POINT",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "SUB-SONIC HP AMMO 22 LONG RIFLE 40GR LEAD HOLLOW POINT",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "Browning Ammo B194122400 BPR Performance Rimfire  22LR 40gr Lead Round",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "STANDARD VELOCITY AMMO 22 LONG RIFLE 40GR LEAD ROUND NOSE",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "GREEN TAG AMMO 22 LONG RIFLE 40GR LEAD ROUND NOSE",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "CCI Standard Velocity .22 LR 40 Grain LRN Ammunition 50 Rounds",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "PISTOL MATCH AMMO 22 LONG RIFLE 40GR LEAD ROUND NOSE",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "THUNDERBOLT AMMO 22 LONG RIFLE 40GR LEAD ROUND NOSE",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "22 LR 40GR TACTICAL CPRN AMMUNITION",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1200
+  },
+  {
+    "name": "REM 22-250 50GR UMC JHP 20RD",
+    "weight": 50,
+    "bc": 0.242,
+    "mv16": 3800
+  },
+  {
+    "name": "HRN 22-250 50GR V-MAX 20RD",
+    "weight": 50,
+    "bc": 0.242,
+    "mv16": 3800
+  },
+  {
+    "name": "SUPERFORMANCE VARMINT AMMO 22-250 REMINGTON 50GR V-MAX",
+    "weight": 50,
+    "bc": 0.242,
+    "mv16": 3800
+  },
+  {
+    "name": "SB 22-250 REM 55GR SBT 20/25",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3680
+  },
+  {
+    "name": "22-250 REMINGTON 55GR SP AMMO",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3680
+  },
+  {
+    "name": "VARMINT EXPRESS AMMO 22-250 REMINGTON 55GR V-MAX",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3680
+  },
+  {
+    "name": "FDR 22-250 55GR V&P V-MAX 20RD",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3680
+  },
+  {
+    "name": "Remington Ammunition 29192 Premier Accutip-V 223Rem 55gr AccuTip V 20 ",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "Federal P223S Premium  223Rem 55gr Barnes TSX 20 Per Box/10 Case",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "REM 223 55GR UMC FMJ 20RD",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "WIN 223 55GR FMJ 20RD",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "UMC AMMO 223 REMINGTON 55GR FMJ",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "RIFLE AMMO 223 REMINGTON 55GR FMJ",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "AGU 223 55GR FMJ 50RD",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "FRONTIER AMMO 223 REMINGTON 55GR FULL METAL JACKET",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "Remington Ammunition 23966 UMC Value Pack 223Rem 55gr Full Metal Jacke",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "AMERICAN EAGLE AMMO 223 REMINGTON 55GR FMJ-BT",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "FRONTIER AMMO 223 REMINGTON 55GR HOLLOW POINT MATCH",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "CUSTOM AMMO 223 REMINGTON 55GR INTERLOCK SP",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "Speer 24468 Gold Dot Personal Protection 223Rem 55gr Soft Point 20 Per",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "POWER-SHOK AMMO 223 REMINGTON 55GR SP",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "FDR 223 55GR TRPHY CPPR 20RD",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "VARMINT EXPRESS AMMO 223 REMINGTON 55GR V-MAX",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "FIO 223 55GR V-MAX 50RD",
+    "weight": 55,
+    "bc": 0.255,
+    "mv16": 3240
+  },
+  {
+    "name": "FDR 223 62GR FUSION 20RD",
+    "weight": 62,
+    "bc": 0.304,
+    "mv16": 3020
+  },
+  {
+    "name": "FDR 223 62GR AE FMJBT 20RD",
+    "weight": 62,
+    "bc": 0.304,
+    "mv16": 3020
+  },
+  {
+    "name": "Winchester Ammo W223FMJ62 USA  223Rem 62gr Full Metal Jacket 20 Per Bo",
+    "weight": 62,
+    "bc": 0.304,
+    "mv16": 3020
+  },
+  {
+    "name": "Winchester Ammo RED223 USA Ready  223Rem 62gr Open Tip Range 20 Per Bo",
+    "weight": 62,
+    "bc": 0.304,
+    "mv16": 3020
+  },
+  {
+    "name": "GOLD MEDAL MATCH AMMO 223 REMINGTON 69GR HPBT",
+    "weight": 69,
+    "bc": 0.355,
+    "mv16": 2950
+  },
+  {
+    "name": "GOLD MEDAL MATCH AMMO 223 REMINGTON 77GR BTHP",
+    "weight": 77,
+    "bc": 0.372,
+    "mv16": 2750
+  },
+  {
+    "name": "NOS AMMO 243WIN 100GR PTN 20/10",
+    "weight": 100,
+    "bc": 0.405,
+    "mv16": 2960
+  },
+  {
+    "name": "Hornady American Whitetail .243 Win 100gr InterLock BTSP Ammo 20rd",
+    "weight": 100,
+    "bc": 0.405,
+    "mv16": 2960
+  },
+  {
+    "name": "CORE-LOKT AMMO 243 WINCHESTER 100GR POINTED SP",
+    "weight": 100,
+    "bc": 0.405,
+    "mv16": 2960
+  },
+  {
+    "name": "SUPER-X AMMO 243 WINCHESTER 100GR POWER-POINT",
+    "weight": 100,
+    "bc": 0.405,
+    "mv16": 2960
+  },
+  {
+    "name": "243 WINCHESTER 100GR SP AMMO",
+    "weight": 100,
+    "bc": 0.405,
+    "mv16": 2960
+  },
+  {
+    "name": "NOS 243 90GR BTIP 20RD",
+    "weight": 90,
+    "bc": 0.405,
+    "mv16": 3150
+  },
+  {
+    "name": "Federal P243ELDX1 Premium ELD-X 243Win 90gr 20 Per Box/10 Case",
+    "weight": 90,
+    "bc": 0.405,
+    "mv16": 3150
+  },
+  {
+    "name": "SIE AMMO 243WIN 90GR TGK 20/10",
+    "weight": 90,
+    "bc": 0.405,
+    "mv16": 3150
+  },
+  {
+    "name": "NOS 270 130GR TG ACUBND 20RD",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "Winchester Ammo SBST270 Ballistic Silvertip  270Win 130gr Rapid Contro",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "FDR 270 130GR BAR TSX 20RD",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "FDR 270 130GR FUSION 20RD",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "Winchester Ammo X270CLF Copper Impact  270Win 130gr Copper Extreme Poi",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "Remington Ammunition 29019 Core-Lokt Tipped 270Win 130gr Core-Lokt Tip",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "Winchester Deer Season XP .270 Win 130 Grain Extreme Point Ammo 20 Rou",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "AMERICAN WHITETAIL AMMO 270 WINCHESTER 130GR INTERLOCK SP",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "CORE-LOKT AMMO 270 WINCHESTER 130GR POINTED SP",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "POWER-SHOK AMMO 270 WINCHESTER 130GR SP",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "Federal P270BCH1 Premium  270Win 140gr Berger Hybrid Hunter 20 Per Box",
+    "weight": 140,
+    "bc": 0.495,
+    "mv16": 2940
+  },
+  {
+    "name": "SIE AMMO 270WIN 140GR TGK 20/10",
+    "weight": 140,
+    "bc": 0.495,
+    "mv16": 2940
+  },
+  {
+    "name": "Winchester Ammo S270LR Expedition Big Game Long Range 270Win 150gr Nos",
+    "weight": 150,
+    "bc": 0.525,
+    "mv16": 2850
+  },
+  {
+    "name": "POWER-SHOK AMMO 270 WINCHESTER 150GR SOFT POINT RN",
+    "weight": 150,
+    "bc": 0.525,
+    "mv16": 2850
+  },
+  {
+    "name": "Remington Ammunition R21342 Premier Long Range 270 Win 150 gr Speer Im",
+    "weight": 150,
+    "bc": 0.525,
+    "mv16": 2850
+  },
+  {
+    "name": "WIN COPPER IMPACT 270WSM 130GR LF 20/10",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "CORE-LOKT AMMO 270 WSM 130GR POINTED SP",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "POWER-SHOK AMMO 270 WSM 130GR SP",
+    "weight": 130,
+    "bc": 0.409,
+    "mv16": 3060
+  },
+  {
+    "name": "Federal P270WSMBCH1 Premium  270WSM 140gr Berger Hybrid Hunter 20 Per ",
+    "weight": 140,
+    "bc": 0.495,
+    "mv16": 2940
+  },
+  {
+    "name": "Winchester Ammo X3006CLF Copper Impact  30-06Springfield 150gr Copper ",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "Winchester Ammo X3006CLF2 Copper Impact  30-06Springfield 180gr Copper",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "Winchester Ammo SBST3006 Ballistic Silvertip  30-06Springfield 150gr R",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "FDR 30-06 150GR FUSION 20RD",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "Remington Ammunition 29027 Core-Lokt Tipped 30-06Springfield 150gr Cor",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "FDR 30-06 150GR AE FMJ BT 20RD",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "AMERICAN WHITETAIL AMMO 30-06 SPRINGFIELD 150GR INTERLOCK SP",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "CORE-LOKT AMMO 30-06 SPRINGFIELD 150GR POINTED SP",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "POWER-SHOK AMMO 30-06 SPRINGFIELD 150GR SP",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "HRN 30-06 150GR SPF SST 20RD",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2910
+  },
+  {
+    "name": "NOS 30-06 165GR TG ACUBND 20RD",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2800
+  },
+  {
+    "name": "FDR 30-06 165GR BAR TSX 20RD",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2800
+  },
+  {
+    "name": "Remington Ammunition 29035 Core-Lokt Tipped 30-06Springfield 165gr Cor",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2800
+  },
+  {
+    "name": "CORE-LOKT AMMO 30-06 SPRINGFIELD 165GR POINTED SP",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2800
+  },
+  {
+    "name": "Federal P3006SS1 Premium  30-06Springfield 165gr Swift Scirocco II 20 ",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2800
+  },
+  {
+    "name": "Fiocchi A3006SCA SCIROCCO BONDED Extrema 30-06Springfield 165gr Swift ",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2800
+  },
+  {
+    "name": "Federal P3006TT2 Premium  30-06Springfield 165gr Trophy Bonded Tip 20 ",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2800
+  },
+  {
+    "name": "NOS 30-06 180GR TG ACUBND 20RD",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "Winchester Ammo SBST3006B Ballistic Silvertip  30-06Springfield 180gr ",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "FDR 30-06 180GR BAR TSX 20RD",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "Federal F3006FS3 Fusion  30-06Springfield 180gr Bonded Soft Point 20 P",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "Remington Ammunition 29037 Core-Lokt Tipped 30-06Springfield 180gr Cor",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "30-06 SPRINGFIELD 180GR FMJ AMMO",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "CORE-LOKT AMMO 30-06 SPRINGFIELD 180GR POINTED SP",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "WIN 30-06 180GR PPT 20RD",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "Fiocchi 3006HSC Hyperformance  30-06Springfield 180gr Super Shock Tip ",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "CORE-LOKT AMMO 30-06 SPRINGFIELD 180GR SP",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "POWER-SHOK AMMO 30-06 SPRINGFIELD 180GR SP",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "30-06 SPRINGFIELD 180GR SP AMMO",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2700
+  },
+  {
+    "name": "Winchester Ammo SBST3030 Ballistic Silvertip  30-30Win 150gr Rapid Con",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "FDR 30-30 150GR FUSION 20RD",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "Fiocchi 3030B Field Dynamics InterLock 30-30Win 150gr Flat Soft Point ",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "Browning Ammo B192130302 Max Point  30-30Win 150gr 20 Per Box/10 Case",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "AMERICAN WHITETAIL AMMO 30-30 WINCHESTER 150GR RN INTERLOCK",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "CORE-LOKT AMMO 30-30 WINCHESTER 150GR SP",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "POWER-SHOK AMMO 30-30 WINCHESTER 150GR SP",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "FDR 30-30 150GR HAMMER SP 20RD",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "30-30 WINCHESTER 150GR SP AMMO",
+    "weight": 150,
+    "bc": 0.25,
+    "mv16": 2390
+  },
+  {
+    "name": "LEVEREVOLUTION AMMO 30-30 WINCHESTER 160GR FTX",
+    "weight": 160,
+    "bc": 0.33,
+    "mv16": 2400
+  },
+  {
+    "name": "CORE-LOKT AMMO 30-30 WINCHESTER 170GR HP",
+    "weight": 170,
+    "bc": 0.24,
+    "mv16": 2200
+  },
+  {
+    "name": "CORE-LOKT AMMO 30-30 WINCHESTER 170GR SP",
+    "weight": 170,
+    "bc": 0.24,
+    "mv16": 2200
+  },
+  {
+    "name": "POWER-SHOK AMMO 30-30 WINCHESTER 170GR SOFT POINT RN",
+    "weight": 170,
+    "bc": 0.24,
+    "mv16": 2200
+  },
+  {
+    "name": "Fiocchi 300BLKHA Hyperformance  300Blackout 125gr Super Shock Tip 25 P",
+    "weight": 125,
+    "bc": 0.34,
+    "mv16": 2200
+  },
+  {
+    "name": "HSM 300BLK3N Game King  300 Blackout 125 gr Pro Hunter 20 Per Box/ 25 ",
+    "weight": 125,
+    "bc": 0.34,
+    "mv16": 2200
+  },
+  {
+    "name": "HSM 300BLK4N Match  300 Blackout 220 gr Sierra MatchKing BTHP 20 Per B",
+    "weight": 220,
+    "bc": 0.34,
+    "mv16": 1050
+  },
+  {
+    "name": "AMERICAN EAGLE 300 AAC BLACKOUT 220GR OTM SUBSONIC AMMUNITION",
+    "weight": 220,
+    "bc": 0.34,
+    "mv16": 1050
+  },
+  {
+    "name": "UMC AMMO 300 AAC BLACKOUT 220GR SUBSONIC OTFB",
+    "weight": 220,
+    "bc": 0.34,
+    "mv16": 1050
+  },
+  {
+    "name": "Winchester Ammo X300CLF2 Copper Impact  300WinMag 180gr Copper Extreme",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "Remington Ammunition R21346 Premier Long Range 300WinMag 190gr Speer I",
+    "weight": 190,
+    "bc": 0.533,
+    "mv16": 2880
+  },
+  {
+    "name": "Federal P300WELDX1 Premium ELD-X 300WinMag 200gr 20 Per Box/10 Case",
+    "weight": 200,
+    "bc": 0.588,
+    "mv16": 2820
+  },
+  {
+    "name": "NOS 300 180GR TG ACUBND 20RD",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "FDR 300 180GR BAR TSX 20RD",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "FDR 300 180GR FUSION 20RD",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "Federal A300W180LFA Power-Shok Copper 300WinMag 180gr Copper Hollow Po",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "Remington Ammunition R29038 Core-Lokt Tipped  300WinMag 180gr Core-Lok",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "Federal P300WD2 Premium  300WinMag 180gr Nosler Partition 20 Per Box/1",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "CORE-LOKT AMMO 300 WIN MAG 180GR POINTED SP",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "Winchester Ammo SBST300 Ballistic Silvertip  300WinMag 180gr Rapid Con",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2580
+  },
+  {
+    "name": "Federal P300WSS1 Premium  300WinMag 180gr Swift Scirocco II 20 Per Box",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "POWER-SHOK AMMO 300 WIN MAG 180GR SP",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "SUPERFORMANCE AMMO 300 WIN MAG 180GR SST",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "Federal P300WTT1 Premium  300WinMag 180gr Trophy Bonded Tip 20 Per Box",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2960
+  },
+  {
+    "name": "GOLD MEDAL MATCH AMMO 300 WIN MAG 190GR HPBT",
+    "weight": 190,
+    "bc": 0.533,
+    "mv16": 2880
+  },
+  {
+    "name": "Winchester Ammo S300LR Expedition Big Game Long Range 300WinMag 190gr ",
+    "weight": 190,
+    "bc": 0.533,
+    "mv16": 2880
+  },
+  {
+    "name": "Winchester Ammo X308CLF Copper Impact  308Win 150gr Copper Extreme Poi",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2820
+  },
+  {
+    "name": "Fiocchi 308SCA Hyperformance  308Win 150gr Swift Scirocco II Bonded 20",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2820
+  },
+  {
+    "name": "Nosler 60056 Trophy Grade  308Win 150gr Nosler AccuBond 20 Per Box/10 ",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2820
+  }
+]
