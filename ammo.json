@@ -1096,5 +1096,101 @@
     "weight": 220,
     "bc": 0.34,
     "mv16": 1050
+  },
+  {
+    "name": "CCI VNT .17 HMR 17gr Varmint Tipped",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2650
+  },
+  {
+    "name": "Hornady V-MAX .17 HMR 17gr",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2550
+  },
+  {
+    "name": "Hornady V-MAX .17 HMR 20gr",
+    "weight": 20,
+    "bc": 0.185,
+    "mv16": 2375
+  },
+  {
+    "name": "CCI GamePoint .17 HMR 20gr JSP",
+    "weight": 20,
+    "bc": 0.185,
+    "mv16": 2375
+  },
+  {
+    "name": "Hornady V-MAX .17 Mach 2 17gr",
+    "weight": 17,
+    "bc": 0.125,
+    "mv16": 2100
+  },
+  {
+    "name": "CCI Stinger .22 LR 32gr CPHP",
+    "weight": 32,
+    "bc": 0.084,
+    "mv16": 1640
+  },
+  {
+    "name": "CCI Mini-Mag .22 LR 36gr CPHP",
+    "weight": 36,
+    "bc": 0.125,
+    "mv16": 1260
+  },
+  {
+    "name": "CCI Mini-Mag .22 LR 40gr CPRN",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1235
+  },
+  {
+    "name": "CCI Velocitor .22 LR 40gr HP",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1435
+  },
+  {
+    "name": "CCI Subsonic .22 LR 40gr HP",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1050
+  },
+  {
+    "name": "Federal American Eagle .22 LR 40gr LRN",
+    "weight": 40,
+    "bc": 0.13,
+    "mv16": 1200
+  },
+  {
+    "name": "Remington Golden Bullet .22 LR 36gr CPHP",
+    "weight": 36,
+    "bc": 0.125,
+    "mv16": 1280
+  },
+  {
+    "name": "Remington Golden Bullet .22 LR 40gr CPRN",
+    "weight": 40,
+    "bc": 0.135,
+    "mv16": 1255
+  },
+  {
+    "name": "CCI Maxi-Mag .22 WMR 40gr JHP",
+    "weight": 40,
+    "bc": 0.13,
+    "mv16": 1875
+  },
+  {
+    "name": "Hornady V-MAX .22 WMR 30gr",
+    "weight": 30,
+    "bc": 0.095,
+    "mv16": 2200
+  },
+  {
+    "name": "Federal Game-Shok .22 WMR 50gr JHP",
+    "weight": 50,
+    "bc": 0.145,
+    "mv16": 1650
   }
 ]

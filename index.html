@@ -24,15 +24,23 @@
     .slider-group { margin: 14px 0; }
     .slider-group label { font-size: 0.95rem; }
     input[type=range] { width: 100%; height: 6px; accent-color: #2563eb; cursor: pointer; }
-    canvas { max-height: 420px; }
+    canvas { max-height: 420px; width: 100% !important; }
     #stability { margin-top: 14px; padding: 10px 14px; border-radius: 6px; font-weight: 500; font-size: 0.9rem; }
     button { padding: 8px 14px; font-size: 0.9rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-weight: 500; }
     button:hover { background: #f1f5f9; }
+    @media (max-width: 640px) {
+      .container { padding: 12px 10px; }
+      .card { padding: 14px; }
+      .col { min-width: 100%; }
+      .card-header { flex-wrap: wrap; gap: 8px; }
+      .card-header > div { width: 100%; }
+      #solutionTitle { width: 100% !important; }
+      canvas { max-height: 300px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Shop Ballistics Calculator</h1>
     <p class="subtitle">Pick a load, set your zero, and see where the bullet is relative to your line of sight.</p>
 
     <div class="card" id="loadCard">
@@ -110,6 +118,8 @@
         <div id="stability"></div>
         <p style="margin-top:16px; font-size:0.85rem; color:#64748b; text-align:center;">
           <a href="https://calculator-9crg.onrender.com/" target="_blank" rel="noopener" style="color:#2563eb;">Open full-screen version</a>
+          <span style="margin:0 8px;">·</span>
+          <span>v1.3</span>
         </p>
       </div>
     </div>
@@ -142,8 +152,10 @@
         else if (n.includes('30-06') || n.includes('3006') || n.includes('30 06')) cal = '.30-06';
         else if (n.includes('270')) cal = '.270 Winchester';
         else if (n.includes('243')) cal = '.243 Winchester';
-        else if (n.includes('22 lr') || n.includes('.22lr') || n.includes('22lr')) cal = '.22 LR';
-        else if (n.includes('17 hmr') || n.includes('17hmr')) cal = '.17 HMR';
+        else if (n.includes('22 lr') || n.includes('.22lr') || n.includes('22lr') || n.includes('22 long rifle')) cal = '.22 LR';
+        else if (n.includes('17 hmr') || n.includes('17hmr') || n.includes('.17 hmr')) cal = '.17 HMR';
+        else if (n.includes('17 mach') || n.includes('17mach')) cal = '.17 Mach 2';
+        else if (n.includes('22 wmr') || n.includes('22 mag') || n.includes('.22 mag')) cal = '.22 WMR';
         else if (n.includes('7.62x39') || n.includes('762x39') || n.includes('7.62 x 39')) cal = '7.62x39';
         else if (n.includes('6.5') && n.includes('prc')) cal = '6.5 PRC';
         else if (n.includes('300 win') || n.includes('300wm') || n.includes('300 win mag')) cal = '.300 Win Mag';
