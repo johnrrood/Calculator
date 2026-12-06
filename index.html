@@ -158,7 +158,7 @@
         else if (n.includes('22 wmr') || n.includes('22 mag') || n.includes('.22 mag')) cal = '.22 WMR';
         else if (n.includes('7.62x39') || n.includes('762x39') || n.includes('7.62 x 39')) cal = '7.62x39';
         else if (n.includes('6.5') && n.includes('prc')) cal = '6.5 PRC';
-        else if (n.includes('300 win') || n.includes('300wm') || n.includes('300 win mag')) cal = '.300 Win Mag';
+        else if (n.includes('300 win') || n.includes('300wm') || n.includes('300winmag') || n.includes('300 win mag')) cal = '.300 Win Mag';
         else if (n.includes('45-70') || n.includes('4570') || n.includes('45 70')) cal = '.45-70';
         else if (n.includes('30-30') || n.includes('3030')) cal = '.30-30';
         else if (n.includes('6.8') || n.includes('68spc') || n.includes('6.8 spc')) cal = '6.8 SPC';
@@ -167,7 +167,10 @@
         else if (n.includes('204')) cal = '.204 Ruger';
         else if (n.includes('50 bmg') || n.includes('50bmg') || n.includes('.50')) cal = '.50 BMG';
         else if (n.includes('416')) cal = '.416 Barrett';
-        else if (n.includes('8.6')) cal = '8.6 BLK';
+        else if (n.includes('8.6') || n.includes('86 blk') || n.includes('8.6 black')) cal = '8.6 Blackout';
+        else if (n.includes('458') || n.includes('.458') || n.includes('458 socom')) cal = '.458 SOCOM';
+        else if (n.includes('6.5') && n.includes('grendel')) cal = '6.5 Grendel';
+        else if (n.includes('6.5') && (n.includes('arc') || n.includes('6.5arc'))) cal = '6.5 ARC';
 
         if (!groups[cal]) groups[cal] = [];
         groups[cal].push({ ...a, index: i });

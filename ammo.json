@@ -1192,5 +1192,101 @@
     "weight": 50,
     "bc": 0.145,
     "mv16": 1650
+  },
+  {
+    "name": "Hornady 8.6 Blackout 285gr Sub-X",
+    "weight": 285,
+    "bc": 0.34,
+    "mv16": 1050
+  },
+  {
+    "name": "Hornady 8.6 Blackout 300gr Subsonic",
+    "weight": 300,
+    "bc": 0.36,
+    "mv16": 1000
+  },
+  {
+    "name": "Discreet Ballistics 8.6 BLK 300gr Subsonic",
+    "weight": 300,
+    "bc": 0.35,
+    "mv16": 1050
+  },
+  {
+    "name": "Hornady .458 SOCOM 300gr FTX",
+    "weight": 300,
+    "bc": 0.21,
+    "mv16": 1900
+  },
+  {
+    "name": "Hornady .458 SOCOM 325gr FTX",
+    "weight": 325,
+    "bc": 0.23,
+    "mv16": 1750
+  },
+  {
+    "name": "Underwood .458 SOCOM 350gr Xtreme Penetrator",
+    "weight": 350,
+    "bc": 0.2,
+    "mv16": 1600
+  },
+  {
+    "name": "Black Hills .458 SOCOM 300gr FTX",
+    "weight": 300,
+    "bc": 0.21,
+    "mv16": 1850
+  },
+  {
+    "name": "Hornady 6.5 Grendel 123gr SST",
+    "weight": 123,
+    "bc": 0.51,
+    "mv16": 2580
+  },
+  {
+    "name": "Hornady 6.5 Grendel 123gr ELD Match",
+    "weight": 123,
+    "bc": 0.506,
+    "mv16": 2580
+  },
+  {
+    "name": "Hornady Black 6.5 Grendel 123gr ELD Match",
+    "weight": 123,
+    "bc": 0.506,
+    "mv16": 2580
+  },
+  {
+    "name": "Federal Fusion 6.5 Grendel 120gr SP",
+    "weight": 120,
+    "bc": 0.43,
+    "mv16": 2600
+  },
+  {
+    "name": "Nosler 6.5 Grendel 129gr AccuBond",
+    "weight": 129,
+    "bc": 0.485,
+    "mv16": 2500
+  },
+  {
+    "name": "Hornady 6.5 ARC 108gr ELD Match",
+    "weight": 108,
+    "bc": 0.536,
+    "mv16": 2750
+  },
+  {
+    "name": "Hornady 6.5 ARC 130gr ELD-X",
+    "weight": 130,
+    "bc": 0.551,
+    "mv16": 2460
+  },
+  {
+    "name": "Hornady Black 6.5 ARC 108gr ELD Match",
+    "weight": 108,
+    "bc": 0.536,
+    "mv16": 2750
+  },
+  {
+    "name": "Federal 6.5 ARC 120gr Fusion",
+    "weight": 120,
+    "bc": 0.45,
+    "mv16": 2600
   }
 ]
