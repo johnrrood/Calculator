@@ -812,8 +812,8 @@
   {
     "name": "Federal P300WELDX1 Premium ELD-X 300WinMag 200gr 20 Per Box/10 Case",
     "weight": 200,
-    "bc": 0.588,
-    "mv16": 2820
+    "bc": 0.596,
+    "mv16": 2860
   },
   {
     "name": "NOS 300 180GR TG ACUBND 20RD",
@@ -848,13 +848,13 @@
   {
     "name": "Federal P300WD2 Premium  300WinMag 180gr Nosler Partition 20 Per Box/1",
     "weight": 180,
-    "bc": 0.48,
+    "bc": 0.474,
     "mv16": 2960
   },
   {
     "name": "CORE-LOKT AMMO 300 WIN MAG 180GR POINTED SP",
     "weight": 180,
-    "bc": 0.48,
+    "bc": 0.425,
     "mv16": 2960
   },
   {
@@ -866,25 +866,25 @@
   {
     "name": "Federal P300WSS1 Premium  300WinMag 180gr Swift Scirocco II 20 Per Box",
     "weight": 180,
-    "bc": 0.48,
+    "bc": 0.52,
     "mv16": 2960
   },
   {
     "name": "POWER-SHOK AMMO 300 WIN MAG 180GR SP",
     "weight": 180,
-    "bc": 0.48,
+    "bc": 0.439,
     "mv16": 2960
   },
   {
     "name": "SUPERFORMANCE AMMO 300 WIN MAG 180GR SST",
     "weight": 180,
     "bc": 0.48,
-    "mv16": 2960
+    "mv16": 3130
   },
   {
     "name": "Federal P300WTT1 Premium  300WinMag 180gr Trophy Bonded Tip 20 Per Box",
     "weight": 180,
-    "bc": 0.48,
+    "bc": 0.5,
     "mv16": 2960
   },
   {
@@ -916,5 +916,185 @@
     "weight": 150,
     "bc": 0.415,
     "mv16": 2820
+  },
+  {
+    "name": "Hornady Match 6.5 Creedmoor 140gr ELD Match",
+    "weight": 140,
+    "bc": 0.646,
+    "mv16": 2710
+  },
+  {
+    "name": "Hornady Precision Hunter 6.5 Creedmoor 143gr ELD-X",
+    "weight": 143,
+    "bc": 0.625,
+    "mv16": 2700
+  },
+  {
+    "name": "Hornady American Gunner 6.5 Creedmoor 140gr BTHP",
+    "weight": 140,
+    "bc": 0.58,
+    "mv16": 2690
+  },
+  {
+    "name": "Federal Gold Medal 6.5 Creedmoor 140gr SMK",
+    "weight": 140,
+    "bc": 0.617,
+    "mv16": 2650
+  },
+  {
+    "name": "Hornady Superformance 6.5 Creedmoor 129gr SST",
+    "weight": 129,
+    "bc": 0.485,
+    "mv16": 2950
+  },
+  {
+    "name": "Nosler Trophy Grade 6.5 Creedmoor 140gr AccuBond",
+    "weight": 140,
+    "bc": 0.509,
+    "mv16": 2700
+  },
+  {
+    "name": "Barnes VOR-TX 6.5 Creedmoor 127gr LRX",
+    "weight": 127,
+    "bc": 0.468,
+    "mv16": 2910
+  },
+  {
+    "name": "Federal Fusion 6.5 Creedmoor 140gr SP",
+    "weight": 140,
+    "bc": 0.439,
+    "mv16": 2725
+  },
+  {
+    "name": "Federal Gold Medal .308 168gr Sierra MatchKing",
+    "weight": 168,
+    "bc": 0.462,
+    "mv16": 2650
+  },
+  {
+    "name": "Federal Gold Medal .308 175gr Sierra MatchKing",
+    "weight": 175,
+    "bc": 0.496,
+    "mv16": 2600
+  },
+  {
+    "name": "Hornady Match .308 168gr ELD Match",
+    "weight": 168,
+    "bc": 0.523,
+    "mv16": 2700
+  },
+  {
+    "name": "Hornady Match .308 178gr ELD Match",
+    "weight": 178,
+    "bc": 0.547,
+    "mv16": 2650
+  },
+  {
+    "name": "Hornady Precision Hunter .308 178gr ELD-X",
+    "weight": 178,
+    "bc": 0.552,
+    "mv16": 2600
+  },
+  {
+    "name": "Hornady American Whitetail .308 150gr InterLock",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2820
+  },
+  {
+    "name": "Federal Power-Shok .308 150gr SP",
+    "weight": 150,
+    "bc": 0.415,
+    "mv16": 2820
+  },
+  {
+    "name": "Nosler Trophy Grade .308 165gr AccuBond",
+    "weight": 165,
+    "bc": 0.475,
+    "mv16": 2750
+  },
+  {
+    "name": "Barnes VOR-TX .308 168gr TTSX",
+    "weight": 168,
+    "bc": 0.47,
+    "mv16": 2700
+  },
+  {
+    "name": "Federal Fusion .308 165gr SP",
+    "weight": 165,
+    "bc": 0.449,
+    "mv16": 2750
+  },
+  {
+    "name": "Winchester Super-X .308 180gr Power-Point",
+    "weight": 180,
+    "bc": 0.48,
+    "mv16": 2620
+  },
+  {
+    "name": "Hornady Black .300 BLK 110gr V-MAX",
+    "weight": 110,
+    "bc": 0.29,
+    "mv16": 2375
+  },
+  {
+    "name": "Hornady Black .300 BLK 125gr FMJ",
+    "weight": 125,
+    "bc": 0.32,
+    "mv16": 2175
+  },
+  {
+    "name": "Federal American Eagle .300 BLK 150gr FMJ",
+    "weight": 150,
+    "bc": 0.398,
+    "mv16": 1900
+  },
+  {
+    "name": "Barnes VOR-TX .300 BLK 110gr TAC-TX",
+    "weight": 110,
+    "bc": 0.29,
+    "mv16": 2400
+  },
+  {
+    "name": "Nosler .300 BLK 125gr Ballistic Tip",
+    "weight": 125,
+    "bc": 0.366,
+    "mv16": 2200
+  },
+  {
+    "name": "Sig Sauer .300 BLK 125gr Elite Ball",
+    "weight": 125,
+    "bc": 0.34,
+    "mv16": 2200
+  },
+  {
+    "name": "Hornady Subsonic .300 BLK 190gr Sub-X",
+    "weight": 190,
+    "bc": 0.356,
+    "mv16": 1050
+  },
+  {
+    "name": "Hornady Black .300 BLK 208gr A-MAX",
+    "weight": 208,
+    "bc": 0.648,
+    "mv16": 1020
+  },
+  {
+    "name": "Federal American Eagle .300 BLK 220gr OTM",
+    "weight": 220,
+    "bc": 0.34,
+    "mv16": 1010
+  },
+  {
+    "name": "Sig Sauer .300 BLK 220gr Elite OTM",
+    "weight": 220,
+    "bc": 0.34,
+    "mv16": 1000
+  },
+  {
+    "name": "Barnes .300 BLK 220gr OTM",
+    "weight": 220,
+    "bc": 0.34,
+    "mv16": 1050
   }
 ]
