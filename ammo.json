@@ -1288,5 +1288,287 @@
     "weight": 120,
     "bc": 0.45,
     "mv16": 2600
+  },
+  {
+    "name": "Hornady Precision Hunter 7mm Rem Mag 162gr ELD-X",
+    "weight": 162,
+    "bc": 0.631,
+    "mv16": 2940
+  },
+  {
+    "name": "Hornady Superformance 7mm Rem Mag 162gr SST",
+    "weight": 162,
+    "bc": 0.55,
+    "mv16": 3050
+  },
+  {
+    "name": "Federal Premium 7mm Rem Mag 160gr AccuBond",
+    "weight": 160,
+    "bc": 0.531,
+    "mv16": 2950
+  },
+  {
+    "name": "Remington Core-Lokt 7mm Rem Mag 150gr PSP",
+    "weight": 150,
+    "bc": 0.384,
+    "mv16": 3110
+  },
+  {
+    "name": "Nosler Trophy Grade 7mm Rem Mag 160gr AccuBond",
+    "weight": 160,
+    "bc": 0.531,
+    "mv16": 2950
+  },
+  {
+    "name": "Hornady American Whitetail 7mm-08 139gr InterLock",
+    "weight": 139,
+    "bc": 0.392,
+    "mv16": 2840
+  },
+  {
+    "name": "Hornady Precision Hunter 7mm-08 150gr ELD-X",
+    "weight": 150,
+    "bc": 0.486,
+    "mv16": 2720
+  },
+  {
+    "name": "Federal Fusion 7mm-08 140gr SP",
+    "weight": 140,
+    "bc": 0.415,
+    "mv16": 2800
+  },
+  {
+    "name": "Nosler Trophy Grade 7mm-08 140gr AccuBond",
+    "weight": 140,
+    "bc": 0.485,
+    "mv16": 2800
+  },
+  {
+    "name": "Hornady Precision Hunter 6.5 PRC 143gr ELD-X",
+    "weight": 143,
+    "bc": 0.625,
+    "mv16": 2960
+  },
+  {
+    "name": "Hornady Match 6.5 PRC 147gr ELD Match",
+    "weight": 147,
+    "bc": 0.697,
+    "mv16": 2910
+  },
+  {
+    "name": "Federal Premium 6.5 PRC 140gr Terminal Ascent",
+    "weight": 140,
+    "bc": 0.575,
+    "mv16": 3000
+  },
+  {
+    "name": "Nosler Trophy Grade 6.5 PRC 142gr AccuBond",
+    "weight": 142,
+    "bc": 0.509,
+    "mv16": 2950
+  },
+  {
+    "name": "Hornady American Whitetail .350 Legend 170gr InterLock",
+    "weight": 170,
+    "bc": 0.22,
+    "mv16": 2200
+  },
+  {
+    "name": "Winchester Deer Season XP .350 Legend 150gr Extreme Point",
+    "weight": 150,
+    "bc": 0.198,
+    "mv16": 2325
+  },
+  {
+    "name": "Federal Power-Shok .350 Legend 180gr SP",
+    "weight": 180,
+    "bc": 0.21,
+    "mv16": 2100
+  },
+  {
+    "name": "Hornady Black .350 Legend 170gr FTX",
+    "weight": 170,
+    "bc": 0.22,
+    "mv16": 2200
+  },
+  {
+    "name": "Hornady Black .450 Bushmaster 250gr FTX",
+    "weight": 250,
+    "bc": 0.175,
+    "mv16": 2200
+  },
+  {
+    "name": "Federal Fusion .450 Bushmaster 260gr SP",
+    "weight": 260,
+    "bc": 0.17,
+    "mv16": 2100
+  },
+  {
+    "name": "Barnes VOR-TX .450 Bushmaster 250gr TSX",
+    "weight": 250,
+    "bc": 0.18,
+    "mv16": 2150
+  },
+  {
+    "name": "Winchester Deer Season XP .450 Bushmaster 250gr Extreme Point",
+    "weight": 250,
+    "bc": 0.175,
+    "mv16": 2200
+  },
+  {
+    "name": "Hornady Precision Hunter .280 Ackley 162gr ELD-X",
+    "weight": 162,
+    "bc": 0.631,
+    "mv16": 2930
+  },
+  {
+    "name": "Nosler Trophy Grade .280 Ackley 140gr AccuBond",
+    "weight": 140,
+    "bc": 0.485,
+    "mv16": 3150
+  },
+  {
+    "name": "Hornady Superformance .280 Ackley 150gr SST",
+    "weight": 150,
+    "bc": 0.486,
+    "mv16": 3050
+  },
+  {
+    "name": "Hornady Superformance .25-06 117gr SST",
+    "weight": 117,
+    "bc": 0.39,
+    "mv16": 3110
+  },
+  {
+    "name": "Federal Premium .25-06 115gr Nosler Partition",
+    "weight": 115,
+    "bc": 0.389,
+    "mv16": 3060
+  },
+  {
+    "name": "Remington Core-Lokt .25-06 120gr PSP",
+    "weight": 120,
+    "bc": 0.391,
+    "mv16": 2990
+  },
+  {
+    "name": "Hornady Match .338 Lapua 285gr ELD Match",
+    "weight": 285,
+    "bc": 0.789,
+    "mv16": 2745
+  },
+  {
+    "name": "Federal Gold Medal .338 Lapua 300gr SMK",
+    "weight": 300,
+    "bc": 0.768,
+    "mv16": 2650
+  },
+  {
+    "name": "Lapua .338 Lapua 300gr Scenar",
+    "weight": 300,
+    "bc": 0.736,
+    "mv16": 2700
+  },
+  {
+    "name": "Hornady Precision Hunter .300 WSM 200gr ELD-X",
+    "weight": 200,
+    "bc": 0.597,
+    "mv16": 2820
+  },
+  {
+    "name": "Federal Premium .300 WSM 180gr AccuBond",
+    "weight": 180,
+    "bc": 0.507,
+    "mv16": 2960
+  },
+  {
+    "name": "Winchester Expedition .300 WSM 190gr AccuBond",
+    "weight": 190,
+    "bc": 0.533,
+    "mv16": 2875
+  },
+  {
+    "name": "Hornady Superformance .270 WSM 140gr SST",
+    "weight": 140,
+    "bc": 0.495,
+    "mv16": 3275
+  },
+  {
+    "name": "Federal Premium .270 WSM 150gr AccuBond",
+    "weight": 150,
+    "bc": 0.525,
+    "mv16": 3120
+  },
+  {
+    "name": "Nosler Trophy Grade .270 WSM 140gr AccuBond",
+    "weight": 140,
+    "bc": 0.495,
+    "mv16": 3200
+  },
+  {
+    "name": "Hornady 6.8 SPC 110gr V-MAX",
+    "weight": 110,
+    "bc": 0.37,
+    "mv16": 2550
+  },
+  {
+    "name": "Federal Fusion 6.8 SPC 115gr SP",
+    "weight": 115,
+    "bc": 0.34,
+    "mv16": 2600
+  },
+  {
+    "name": "Barnes VOR-TX 6.8 SPC 110gr TTSX",
+    "weight": 110,
+    "bc": 0.34,
+    "mv16": 2650
+  },
+  {
+    "name": "Hornady Black 7.62x39 123gr SST",
+    "weight": 123,
+    "bc": 0.295,
+    "mv16": 2350
+  },
+  {
+    "name": "Federal American Eagle 7.62x39 124gr FMJ",
+    "weight": 124,
+    "bc": 0.28,
+    "mv16": 2350
+  },
+  {
+    "name": "Wolf 7.62x39 122gr FMJ",
+    "weight": 122,
+    "bc": 0.27,
+    "mv16": 2400
+  },
+  {
+    "name": "Hornady LeverEvolution .45-70 325gr FTX",
+    "weight": 325,
+    "bc": 0.23,
+    "mv16": 2050
+  },
+  {
+    "name": "Federal Fusion .45-70 300gr SP",
+    "weight": 300,
+    "bc": 0.22,
+    "mv16": 1850
+  },
+  {
+    "name": "Remington Core-Lokt .45-70 405gr SP",
+    "weight": 405,
+    "bc": 0.281,
+    "mv16": 1330
+  },
+  {
+    "name": "Barrett .50 BMG 661gr M33 Ball",
+    "weight": 661,
+    "bc": 0.65,
+    "mv16": 2800
+  },
+  {
+    "name": "Hornady A-MAX .50 BMG 750gr",
+    "weight": 750,
+    "bc": 1.05,
+    "mv16": 2820
   }
 ]

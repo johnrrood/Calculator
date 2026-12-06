@@ -119,7 +119,7 @@
         <p style="margin-top:16px; font-size:0.85rem; color:#64748b; text-align:center;">
           <a href="https://calculator-9crg.onrender.com/" target="_blank" rel="noopener" style="color:#2563eb;">Open full-screen version</a>
           <span style="margin:0 8px;">·</span>
-          <span>v1.3</span>
+          <span>v1.5</span>
         </p>
       </div>
     </div>
@@ -156,8 +156,17 @@
         else if (n.includes('17 hmr') || n.includes('17hmr') || n.includes('.17 hmr')) cal = '.17 HMR';
         else if (n.includes('17 mach') || n.includes('17mach')) cal = '.17 Mach 2';
         else if (n.includes('22 wmr') || n.includes('22 mag') || n.includes('.22 mag')) cal = '.22 WMR';
+        else if (n.includes('280') && n.includes('ackley')) cal = '.280 Ackley';
+        else if (n.includes('25-06') || n.includes('2506')) cal = '.25-06';
+        else if (n.includes('338') && n.includes('lapua')) cal = '.338 Lapua';
+        else if (n.includes('300') && n.includes('wsm')) cal = '.300 WSM';
+        else if (n.includes('270') && n.includes('wsm')) cal = '.270 WSM';
         else if (n.includes('7.62x39') || n.includes('762x39') || n.includes('7.62 x 39')) cal = '7.62x39';
+        else if (n.includes('7mm') && n.includes('rem') && n.includes('mag')) cal = '7mm Rem Mag';
+        else if (n.includes('7mm-08') || n.includes('7mm 08') || n.includes('7mm08')) cal = '7mm-08';
         else if (n.includes('6.5') && n.includes('prc')) cal = '6.5 PRC';
+        else if (n.includes('350 legend') || n.includes('.350')) cal = '.350 Legend';
+        else if (n.includes('450 bush') || n.includes('.450')) cal = '.450 Bushmaster';
         else if (n.includes('300 win') || n.includes('300wm') || n.includes('300winmag') || n.includes('300 win mag')) cal = '.300 Win Mag';
         else if (n.includes('45-70') || n.includes('4570') || n.includes('45 70')) cal = '.45-70';
         else if (n.includes('30-30') || n.includes('3030')) cal = '.30-30';
